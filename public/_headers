@@ -1,0 +1,3 @@
+# Preview build: keep search engines out. Delete this file (and the Disallow in robots.txt) at launch.
+/*
+  X-Robots-Tag: noindex, nofollow

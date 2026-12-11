@@ -1,0 +1,158 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Waves from '../components/Waves.astro';
+import { painPoints } from '../data/site';
+import byron from '../assets/byron.jpg';
+
+const steps = [
+  { title: 'Answer a few questions.', body: 'Eight questions, about five minutes.', color: 'bg-royal' },
+  { title: 'We talk through where it hurts.', body: "A real conversation about what's slowing you down.", color: 'bg-teal' },
+  { title: 'You get an honest answer on whether AI fits.', body: 'Sometimes the answer is a spreadsheet.', color: 'bg-blue' },
+];
+const verdicts = [
+  { label: 'AI', body: 'When it earns its place.' },
+  { label: 'A simple tool', body: 'When something small does the job.' },
+  { label: 'A spreadsheet', body: 'When that beats new software.' },
+];
+---
+<Base>
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <Waves class="pointer-events-none absolute -right-40 -top-10 w-[46rem] opacity-[0.09] sm:-right-24" />
+    <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pt-14 pb-16 sm:px-8 md:grid-cols-[1.25fr_0.75fr] md:pt-20 md:pb-24">
+      <div>
+        <p class="eyebrow">Small business help · Memphis, Tennessee</p>
+        <h1 class="mt-4 text-[2.6rem] leading-[1.06] font-semibold sm:text-6xl">
+          Running a small business is hard. <span class="text-royal">Let's find what's slowing you down.</span>
+        </h1>
+        <p class="mt-6 max-w-xl text-lg text-muted sm:text-xl">
+          I'll help you figure out where your business is stuck, and whether AI is the answer or a spreadsheet is.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="/questionnaire" class="btn-primary text-lg">Tell me about your business <span aria-hidden="true">→</span></a>
+          <a href="#how" class="btn-ghost">How it works</a>
+        </div>
+        <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+          <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-royal"></span>Eight questions, about five minutes</li>
+          <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-teal"></span>Talking costs nothing</li>
+          <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-blue"></span>Only Byron sees your answers</li>
+        </ul>
+      </div>
+
+      <figure class="relative mx-auto w-full max-w-sm">
+        <div class="absolute -inset-3 -rotate-3 rounded-[2rem] bg-gradient-to-br from-teal/40 to-royal/30"></div>
+        <Picture src={byron} formats={['avif', 'webp']} widths={[320, 560]} sizes="(min-width: 768px) 384px, 90vw"
+          alt="Byron Earnheart" loading="eager" fetchpriority="high"
+          class="relative aspect-[4/5] w-full rounded-[1.75rem] object-cover shadow-2xl" />
+        <figcaption class="relative -mt-10 ml-auto mr-4 w-fit rounded-2xl bg-white px-4 py-3 text-sm shadow-lg ring-1 ring-line">
+          <span class="block font-display text-base font-semibold text-navy">Byron Earnheart</span>
+          <span class="text-muted">20+ years in banking</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="scroll-mt-20 border-y border-line bg-white">
+    <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-20">
+      <p class="eyebrow">How it works</p>
+      <h2 class="mt-3 max-w-2xl text-3xl font-semibold sm:text-4xl">Three steps, and no hype.</h2>
+      <ol class="mt-10 grid gap-6 md:grid-cols-3">
+        {steps.map((s, i) => (
+          <li class="relative rounded-3xl border border-line bg-canvas p-7">
+            <span class={`flex h-11 w-11 items-center justify-center rounded-full font-display text-lg font-semibold text-white ${s.color} ${s.color === 'bg-teal' ? '!text-navy-deep' : ''}`}>{i + 1}</span>
+            <h3 class="mt-5 text-xl font-semibold leading-snug">{s.title}</h3>
+            <p class="mt-2 text-muted">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-8 flex items-center gap-2 text-sm text-muted">
+        <svg class="h-4 w-4 text-teal-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+        Only Byron sees your answers.
+      </p>
+    </div>
+  </section>
+
+  <!-- Where does it hurt -->
+  <section class="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-20">
+    <div class="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
+      <div>
+        <p class="eyebrow">Where does it hurt?</p>
+        <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">Pick what sounds like your week.</h2>
+        <p class="mt-4 text-muted">Tap any that apply and they'll be filled in when you start the questionnaire. There's no limit.</p>
+        <a href="/questionnaire" id="hurt-go" class="btn-primary mt-7">Start with these <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="flex flex-wrap content-start gap-3" id="hurt-picker">
+        {painPoints.map((p, i) => (
+          <button type="button" data-i={i} aria-pressed="false"
+            class="rounded-full border border-line bg-white px-4 py-2.5 text-left font-medium text-ink transition hover:border-royal aria-pressed:border-royal aria-pressed:bg-royal aria-pressed:text-white">
+            {p}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Honest verdict -->
+  <section class="bg-navy-deep text-white">
+    <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-20">
+      <p class="eyebrow !text-teal">The honest verdict</p>
+      <h2 class="mt-3 max-w-3xl text-3xl font-semibold !text-white sm:text-4xl">AI, a simple tool, or a spreadsheet. I'll tell you which, even when the answer costs me the work.</h2>
+      <div class="mt-10 grid gap-4 sm:grid-cols-3">
+        {verdicts.map((v) => (
+          <div class="rounded-3xl border border-white/15 bg-white/5 p-6">
+            <p class="font-display text-2xl text-white">{v.label}</p>
+            <p class="mt-1 text-white/70">{v.body}</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-10 max-w-2xl text-white/80">
+        Talking costs nothing. I only bill once we both understand the project and you're comfortable with it, and I'll tell you the price before we start.
+      </p>
+    </div>
+  </section>
+
+  <!-- Meet Byron -->
+  <section class="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-20">
+    <div class="rounded-[2rem] border border-line bg-white p-8 sm:p-12">
+      <div class="grid items-center gap-8 md:grid-cols-[auto_1fr]">
+        <Picture src={byron} formats={['avif', 'webp']} widths={[160, 320]} sizes="160px" alt=""
+          class="h-32 w-32 rounded-full object-cover object-top ring-4 ring-mist sm:h-40 sm:w-40" />
+        <div>
+          <p class="eyebrow">Meet Byron</p>
+          <h2 class="mt-2 text-3xl font-semibold">I run a side business too.</h2>
+          <p class="mt-3 max-w-2xl text-muted">
+            More than 20 years in banking, and today the programming director at Barret School of Banking. I build practical tools with AI as my partner, and I teach you to run them.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="/about" class="btn-ghost">About Byron</a>
+            <a href="/about-sns" class="btn-ghost">About Sum &amp; Substance</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Remember the picked pain points so the questionnaire can pre-check them.
+  const KEY = 'sns-hurts';
+  const picker = document.getElementById('hurt-picker');
+  const go = document.getElementById('hurt-go') as HTMLAnchorElement | null;
+  let picked = new Set<number>();
+  try { picked = new Set(JSON.parse(sessionStorage.getItem(KEY) || '[]')); } catch {}
+  const sync = () => {
+    picker?.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.setAttribute('aria-pressed', String(picked.has(Number(b.dataset.i)))));
+    if (go) go.firstChild!.textContent = picked.size ? `Start with these (${picked.size}) ` : 'Start the questionnaire ';
+    try { sessionStorage.setItem(KEY, JSON.stringify([...picked])); } catch {}
+  };
+  picker?.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b) return;
+    const i = Number(b.dataset.i);
+    picked.has(i) ? picked.delete(i) : picked.add(i);
+    sync();
+  });
+  sync();
+</script>

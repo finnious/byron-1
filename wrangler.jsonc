@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "byron-1",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "drop-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  // Questionnaire answers are stored here. Wrangler creates the namespace automatically on first deploy.
+  "kv_namespaces": [{ "binding": "SUBMISSIONS" }],
+  "observability": { "enabled": true }
+  // To also email each submission to Byron: enable Email Routing on the domain, verify his inbox, then add
+  // "send_email": [{ "name": "SEND_EMAIL", "destination_address": "byron@example.com" }],
+  // and vars FORM_TO / FORM_FROM. Optional secrets: TURNSTILE_SECRET, ADMIN_TOKEN (npx wrangler secret put ...).
+}

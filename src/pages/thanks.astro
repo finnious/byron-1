@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Waves from '../components/Waves.astro';
+---
+<Base title="Thank you" showFooterCta={false} description="Thanks for telling Byron about your business.">
+  <section class="mx-auto max-w-2xl px-5 py-20 text-center sm:px-8 md:py-28">
+    <Waves class="mx-auto h-16 w-auto" />
+    <h1 class="mt-8 text-5xl font-semibold">Got it. Thank you.</h1>
+    <p class="mt-5 text-xl text-muted">I'll read your answers myself and get back to you by email within a couple of days.</p>
+    <p class="mx-auto mt-8 max-w-xl rounded-2xl bg-white p-6 text-left ring-1 ring-line">
+      Talking costs nothing. I only bill once we both understand the project and you're comfortable with it, and I'll tell you the price before we start.
+    </p>
+    <div class="mt-10 flex flex-wrap justify-center gap-3">
+      <a href="/" class="btn-primary">Back to Home</a>
+      <a href="/about" class="btn-ghost">About Byron</a>
+    </div>
+  </section>
+</Base>

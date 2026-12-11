@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/public-sans';
+
+@theme {
+  /* Brand colors, taken from the Sum & Substance wave logo */
+  --color-navy: #1e3a8a;
+  --color-navy-deep: #13265c;
+  --color-royal: #1d4ed8;
+  --color-blue: #2563eb;
+  --color-teal: #2dd4bf;
+  --color-teal-ink: #0f766e;
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+  --color-canvas: #f7fafc;
+  --color-mist: #eaf1fb;
+  --color-line: #dbe3ef;
+
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Public Sans Variable', -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  h1, h2, h3 {
+    @apply font-display text-navy;
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: color-mix(in srgb, var(--color-teal) 45%, transparent); }
+  :focus-visible {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-semibold leading-tight transition;
+}
+@utility btn-primary {
+  @apply btn bg-royal text-white shadow-[0_8px_24px_-8px_rgb(29_78_216/0.55)] hover:bg-navy;
+}
+@utility btn-ghost {
+  @apply btn border border-line bg-white text-navy hover:border-navy;
+}
+@utility eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.18em] text-teal-ink;
+}
+
+@layer components {
+  .prose-sns p + p { margin-top: 1.25rem; }
+  .prose-sns a {
+    font-weight: 500;
+    color: var(--color-royal);
+    text-decoration: underline 2px var(--color-teal);
+    text-underline-offset: 4px;
+  }
+  .prose-sns a:hover { color: var(--color-navy); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

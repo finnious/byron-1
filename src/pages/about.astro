@@ -1,0 +1,44 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import byron from '../assets/byron.jpg';
+import memphis from '../assets/memphis.jpg';
+---
+<Base title="About Byron" description="Byron Earnheart has spent more than 20 years in banking and runs Sum & Substance on the side, building practical tools and teaching small business owners to run them.">
+  <section class="mx-auto max-w-6xl px-5 pt-14 pb-10 sm:px-8 md:pt-20">
+    <div class="grid gap-12 md:grid-cols-[1.2fr_0.8fr] md:items-start">
+      <div>
+        <p class="eyebrow">About Byron</p>
+        <h1 class="mt-3 text-5xl leading-[1.05] font-semibold sm:text-6xl">I run a side business too.</h1>
+        <div class="prose-sns mt-8 max-w-2xl text-lg">
+          <p>I've spent more than 20 years in banking, and today I'm the programming director at Barret School of Banking. Sum &amp; Substance is my side business, so I know the juggling that comes with running one.</p>
+          <p>I'm not a software engineer. I build practical tools with AI as my partner, and you can read how I work on the <a href="/about-sns">About Sum &amp; Substance</a> page. Every project starts the same way: with how you'll actually use the thing, because a tool nobody uses is just a nice screenshot.</p>
+          <p>Then I build it, and I teach you to run it. I won't hand you a project and say "good luck." Sometimes the answer is AI, and sometimes it's a spreadsheet. Either way, I'm there to teach.</p>
+          <p>When I'm not working, I'm usually playing guitar.</p>
+        </div>
+      </div>
+      <figure class="md:sticky md:top-28">
+        <Picture src={byron} formats={['avif', 'webp']} widths={[320, 560]} sizes="(min-width: 768px) 400px, 90vw" alt="Byron Earnheart" loading="eager"
+          class="aspect-[4/5] w-full rounded-[1.75rem] object-cover shadow-xl" />
+        <figcaption class="mt-4 grid grid-cols-2 gap-3 text-sm">
+          <span class="rounded-2xl bg-white p-4 ring-1 ring-line"><span class="block font-display text-2xl font-semibold text-navy">20+</span>years in banking</span>
+          <span class="rounded-2xl bg-white p-4 ring-1 ring-line"><span class="block font-display text-2xl font-semibold text-navy">Memphis</span>Tennessee</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 pb-16 sm:px-8">
+    <figure class="overflow-hidden rounded-[2rem]">
+      <Picture src={memphis} formats={['avif', 'webp']} widths={[640, 1200]} sizes="(min-width: 1152px) 1088px, 95vw"
+        alt="The colorful MEMPHIS sign in front of the downtown skyline" class="aspect-[1200/396] w-full object-cover" />
+    </figure>
+    <p class="mt-4 text-center text-sm text-muted">Based in Memphis, Tennessee.</p>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-5 pb-20 text-center sm:px-8">
+    <h2 class="text-3xl font-semibold sm:text-4xl">If something in your business is slowing you down, tell me about it.</h2>
+    <p class="mt-4 text-lg text-muted">I'll read every answer myself.</p>
+    <a href="/questionnaire" class="btn-primary mt-8 text-lg">Tell me about your business <span aria-hidden="true">→</span></a>
+  </section>
+</Base>

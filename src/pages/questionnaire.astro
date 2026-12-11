@@ -1,0 +1,263 @@
+---
+import Base from '../layouts/Base.astro';
+import { painPoints } from '../data/site';
+
+const timeOptions = ['Just getting started', 'Less than 1 year', '1 to 3 years', '3 to 10 years', 'More than 10 years'];
+const headcountOptions = ['Just me', '2 to 5', '6 to 15', '16 to 50'];
+const aiOptions = [
+  { v: 'Excited', icon: '✦' },
+  { v: 'Curious', icon: '?' },
+  { v: 'Skeptical', icon: '≈' },
+  { v: 'Nervous', icon: '!' },
+];
+const input = 'mt-2 block w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-ink shadow-sm transition placeholder:text-slate-400 focus:border-royal focus:outline-none focus:ring-4 focus:ring-royal/15';
+const card = 'rounded-3xl border border-line bg-white p-6 sm:p-8';
+const qnum = 'mr-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-mist font-display text-base font-semibold text-navy align-middle';
+const pill = 'cursor-pointer rounded-full border border-line bg-white px-4 py-2.5 text-[0.95rem] font-medium transition hover:border-royal has-[:checked]:border-royal has-[:checked]:bg-royal has-[:checked]:text-white has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-teal/50';
+---
+<Base title="Tell me about your business" showFooterCta={false}
+  description="Eight questions, about five minutes. Tell Byron what's slowing your business down. Only Byron sees your answers.">
+  <section class="mx-auto max-w-3xl px-5 pt-12 sm:px-8 md:pt-16">
+    <p class="eyebrow">Questionnaire</p>
+    <h1 class="mt-3 text-4xl leading-tight font-semibold sm:text-5xl">Tell me about your business</h1>
+    <p class="mt-4 text-lg text-muted">Eight questions, about five minutes. There are no wrong answers.</p>
+  </section>
+
+  <!-- Sticky progress -->
+  <div class="sticky top-[65px] z-30 mt-6 border-y border-line bg-canvas/90 backdrop-blur sm:top-[69px]">
+    <div class="mx-auto flex max-w-3xl items-center gap-4 px-5 py-3 sm:px-8">
+      <div class="h-2 flex-1 overflow-hidden rounded-full bg-line" role="progressbar" aria-label="Required questions answered" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="progress-bar">
+        <div id="progress-fill" class="h-full w-0 rounded-full bg-gradient-to-r from-royal via-blue to-teal transition-[width] duration-300"></div>
+      </div>
+      <p class="shrink-0 text-sm font-medium text-muted"><span id="progress-text">0 of 4</span> required answered</p>
+    </div>
+  </div>
+
+  <form id="q" class="mx-auto max-w-3xl space-y-5 px-5 py-8 sm:px-8" method="post" action="/api/questionnaire" novalidate>
+    <p id="form-error" role="alert" class="hidden rounded-2xl border border-red-200 bg-red-50 px-5 py-4 font-medium text-red-800"></p>
+
+    <p class="hidden" aria-hidden="true">
+      <label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+    </p>
+
+    <fieldset class={card} data-required>
+      <legend class="sr-only">1. Who are you?</legend>
+      <h2 class="text-2xl font-semibold" aria-hidden="true"><span class={qnum}>1</span>Who are you?</h2>
+      <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        <label class="block font-medium">Your name
+          <input class={input} name="name" autocomplete="name" required />
+        </label>
+        <label class="block font-medium">Email
+          <input class={input} name="email" type="email" autocomplete="email" inputmode="email" required />
+        </label>
+        <label class="block font-medium sm:col-span-2">Business name
+          <input class={input} name="business" autocomplete="organization" required />
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class={card} data-required>
+      <legend class="sr-only">2. What does your business do?</legend>
+      <label for="what_it_does" class="block text-2xl font-semibold font-display text-navy"><span class={qnum}>2</span>What does your business do?</label>
+      <textarea id="what_it_does" class={input + ' min-h-28'} name="what_it_does" rows="3" required></textarea>
+    </fieldset>
+
+    <fieldset class={card} data-required>
+      <legend class="sr-only">3. How long, and how many people?</legend>
+      <h2 class="text-2xl font-semibold" aria-hidden="true"><span class={qnum}>3</span>How long, and how many people?</h2>
+      <div class="mt-5" role="radiogroup" aria-labelledby="t-label">
+        <p id="t-label" class="font-medium">Time in business</p>
+        <div class="mt-3 flex flex-wrap gap-2.5">
+          {timeOptions.map((o) => <label class={pill}><input class="sr-only" type="radio" name="time_in_business" value={o} required />{o}</label>)}
+        </div>
+      </div>
+      <div class="mt-6" role="radiogroup" aria-labelledby="h-label">
+        <p id="h-label" class="font-medium">Headcount (including you)</p>
+        <div class="mt-3 flex flex-wrap gap-2.5">
+          {headcountOptions.map((o) => <label class={pill}><input class="sr-only" type="radio" name="headcount" value={o} required />{o}</label>)}
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class={card}>
+      <legend class="sr-only">4. Why did you start it?</legend>
+      <label for="why" class="block text-2xl font-semibold font-display text-navy"><span class={qnum}>4</span>Why did you start it?</label>
+      <textarea id="why" class={input + ' min-h-28'} name="why" rows="3"></textarea>
+    </fieldset>
+
+    <fieldset class={card}>
+      <legend class="sr-only">5. Where does it hurt?</legend>
+      <h2 class="text-2xl font-semibold" aria-hidden="true"><span class={qnum}>5</span>Where does it hurt?</h2>
+      <p class="mt-2 text-muted">Pick all that apply. There's no limit.</p>
+      <div class="mt-5 flex flex-wrap gap-2.5" id="pains">
+        {painPoints.map((p) => <label class={pill}><input class="sr-only" type="checkbox" name="pain_points" value={p} />{p}</label>)}
+      </div>
+      <p class="mt-4 text-sm text-muted" aria-live="polite">Picked <span id="pain-count">0</span> of {painPoints.length}</p>
+    </fieldset>
+
+    <fieldset class={card}>
+      <legend class="sr-only">6. Which one is the worst, and what does it cost you?</legend>
+      <label for="worst_and_cost" class="block text-2xl font-semibold font-display text-navy"><span class={qnum}>6</span>Which one is the worst, and what does it cost you?</label>
+      <p class="mt-2 text-muted">Time, money, or stress, whichever fits.</p>
+      <div id="worst-chips" class="mt-4 hidden flex-wrap items-center gap-2 text-sm">
+        <span class="text-muted">Start from one you picked:</span>
+      </div>
+      <textarea id="worst_and_cost" class={input + ' min-h-28'} name="worst_and_cost" rows="3"></textarea>
+    </fieldset>
+
+    <fieldset class={card}>
+      <legend class="sr-only">7. What tools do you use today? (optional)</legend>
+      <label for="tools_today" class="block text-2xl font-semibold font-display text-navy"><span class={qnum}>7</span>What tools do you use today? <span class="font-sans text-base font-normal text-muted">(optional)</span></label>
+      <textarea id="tools_today" class={input + ' min-h-24'} name="tools_today" rows="2"></textarea>
+    </fieldset>
+
+    <fieldset class={card} data-required>
+      <legend class="sr-only">8. How do you feel about AI?</legend>
+      <h2 class="text-2xl font-semibold" aria-hidden="true"><span class={qnum}>8</span>How do you feel about AI?</h2>
+      <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4" role="radiogroup" aria-label="How do you feel about AI?">
+        {aiOptions.map(({ v, icon }) => (
+          <label class="flex cursor-pointer flex-col items-center gap-2 rounded-2xl border border-line bg-white px-3 py-5 font-semibold transition hover:border-royal has-[:checked]:border-royal has-[:checked]:bg-mist has-[:checked]:text-navy has-[:checked]:ring-2 has-[:checked]:ring-royal has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-teal/50">
+            <input class="sr-only" type="radio" name="ai_comfort" value={v} required />
+            <span class="font-display text-2xl text-royal" aria-hidden="true">{icon}</span>{v}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="flex flex-col-reverse items-start justify-between gap-5 pt-3 sm:flex-row sm:items-center">
+      <p class="flex items-center gap-2 text-sm text-muted">
+        <svg class="h-4 w-4 text-teal-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+        Only Byron sees your answers.
+      </p>
+      <button type="submit" class="btn-primary w-full px-10 text-lg sm:w-auto">Send <span aria-hidden="true">→</span></button>
+    </div>
+    <p class="text-sm text-muted">Your answers are saved on this device as you type, so you can come back and finish later.</p>
+  </form>
+</Base>
+
+<script>
+  const form = document.getElementById('q') as HTMLFormElement;
+  const DRAFT = 'sns-questionnaire-draft';
+  const requiredGroups = [...form.querySelectorAll<HTMLFieldSetElement>('fieldset[data-required]')];
+  const fill = document.getElementById('progress-fill')!;
+  const bar = document.getElementById('progress-bar')!;
+  const ptext = document.getElementById('progress-text')!;
+  const painCount = document.getElementById('pain-count')!;
+  const chips = document.getElementById('worst-chips')!;
+  const worst = form.elements.namedItem('worst_and_cost') as HTMLTextAreaElement;
+  const errorBox = document.getElementById('form-error')!;
+  const store = {
+    get: (k: string, s: Storage) => { try { return s.getItem(k); } catch { return null; } },
+    set: (k: string, v: string, s: Storage) => { try { s.setItem(k, v); } catch {} },
+    del: (k: string, s: Storage) => { try { s.removeItem(k); } catch {} },
+  };
+
+  const groupDone = (fs: HTMLFieldSetElement) =>
+    [...fs.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')].every((el) =>
+      el instanceof HTMLInputElement && el.type === 'radio'
+        ? !!fs.querySelector(`input[name="${el.name}"]:checked`)
+        : el.value.trim() !== '' && el.checkValidity());
+
+  function update() {
+    requiredGroups.forEach((fs) => { if (groupDone(fs)) { fs.classList.remove('!border-red-300', 'ring-4', 'ring-red-100'); fs.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid')); } });
+    if (requiredGroups.every(groupDone)) errorBox.classList.add('hidden');
+    const done = requiredGroups.filter(groupDone).length;
+    fill.style.width = `${(done / requiredGroups.length) * 100}%`;
+    bar.setAttribute('aria-valuenow', String(done));
+    ptext.textContent = `${done} of ${requiredGroups.length}`;
+
+    const picked = [...form.querySelectorAll<HTMLInputElement>('input[name="pain_points"]:checked')].map((i) => i.value).filter((v) => v !== 'Not sure');
+    painCount.textContent = String(form.querySelectorAll('input[name="pain_points"]:checked').length);
+    chips.querySelectorAll('button').forEach((b) => b.remove());
+    chips.classList.toggle('hidden', picked.length === 0);
+    chips.classList.toggle('flex', picked.length > 0);
+    for (const p of picked) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = p;
+      b.className = 'rounded-full bg-mist px-3 py-1.5 font-medium text-navy hover:bg-royal hover:text-white';
+      b.addEventListener('click', () => {
+        if (!worst.value.includes(p)) worst.value = worst.value.trim() ? `${worst.value.trim()}\n${p}: ` : `${p}: `;
+        worst.focus();
+        worst.setSelectionRange(worst.value.length, worst.value.length);
+        save();
+      });
+      chips.appendChild(b);
+    }
+  }
+
+  function save() {
+    const data: Record<string, string[]> = {};
+    new FormData(form).forEach((v, k) => { if (k !== 'bot-field') (data[k] ||= []).push(String(v)); });
+    store.set(DRAFT, JSON.stringify(data), localStorage);
+  }
+
+  function restore() {
+    let data: Record<string, string[]> = {};
+    try { data = JSON.parse(store.get(DRAFT, localStorage) || '{}'); } catch {}
+    for (const [k, vals] of Object.entries(data)) {
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(`[name="${k}"]`).forEach((el) => {
+        if (el instanceof HTMLInputElement && (el.type === 'radio' || el.type === 'checkbox')) el.checked = vals.includes(el.value);
+        else el.value = vals[0] ?? '';
+      });
+    }
+    // Pain points picked on the home page.
+    try {
+      const fromHome: number[] = JSON.parse(store.get('sns-hurts', sessionStorage) || '[]');
+      const boxes = form.querySelectorAll<HTMLInputElement>('input[name="pain_points"]');
+      fromHome.forEach((i) => { if (boxes[i]) boxes[i].checked = true; });
+      store.del('sns-hurts', sessionStorage);
+    } catch {}
+  }
+
+  function showError(msg: string) {
+    errorBox.textContent = msg;
+    errorBox.classList.remove('hidden');
+    errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  form.addEventListener('input', () => { update(); save(); });
+  form.addEventListener('change', () => { update(); save(); });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBox.classList.add('hidden');
+    form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+    form.querySelectorAll('fieldset').forEach((fs) => fs.classList.remove('!border-red-300', 'ring-4', 'ring-red-100'));
+
+    const missing = requiredGroups.filter((fs) => !groupDone(fs));
+    if (missing.length) {
+      missing.forEach((fs) => {
+        fs.classList.add('!border-red-300', 'ring-4', 'ring-red-100');
+        fs.querySelectorAll<HTMLInputElement>('[required]').forEach((el) => { if (el.type !== 'radio' && !el.checkValidity()) el.setAttribute('aria-invalid', 'true'); });
+      });
+      const email = form.elements.namedItem('email') as HTMLInputElement;
+      const msg = email.value && !email.checkValidity() ? 'Please check your email address.' : 'A few required answers are still empty. They are marked in red.';
+      showError(msg);
+      return;
+    }
+
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      const out = await res.json().catch(() => ({ ok: false, message: 'Something went wrong. Please try again.' }));
+      if (out.ok) {
+        store.del(DRAFT, localStorage);
+        location.href = '/thanks';
+        return;
+      }
+      showError(out.message || 'Something went wrong. Please try again.');
+    } catch {
+      showError('Your answers did not send. Check your connection and try again. Nothing you typed has been lost.');
+    }
+    button.disabled = false;
+    button.innerHTML = 'Send <span aria-hidden="true">→</span>';
+  });
+
+  const params = new URLSearchParams(location.search);
+  if (params.get('form_error')) showError(params.get('form_error')!);
+  restore();
+  update();
+</script>

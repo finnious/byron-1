@@ -1,0 +1,11 @@
+---
+// The three-wave mark from the Sum & Substance logo, redrawn as a crisp SVG.
+interface Props { class?: string; title?: string }
+const { class: cls = '', title } = Astro.props;
+---
+<svg viewBox="0 0 552 322" class={cls} role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'} fill="none" stroke-linecap="round">
+  {title && <title>{title}</title>}
+  <path d="M16 48 C60 24 92 14 124 15 C224 18 352 162 456 162 C492 162 514 153 535 145" stroke="#1d4ed8" stroke-width="15" />
+  <path d="M16 140 C62 110 104 88 150 88 C258 88 372 236 482 236 C504 236 520 233 535 229" stroke="#2dd4bf" stroke-width="12" />
+  <path d="M16 236 C72 196 120 160 184 158 C302 156 416 306 512 307 C522 307 529 307 535 307" stroke="#2563eb" stroke-width="16" />
+</svg>
